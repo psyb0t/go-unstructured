@@ -1380,6 +1380,12 @@ type FailedFile struct {
 	// to predate the spec layouts leaves all three null, and a response that failed on
 	// an unnamed node would take the failure list away at the moment it is needed.
 	Node FailedFileNode `json:"node"`
+
+	// PageFailures Per-page partition-failure detail stored beside a failed record's `error`.
+	//
+	// The producer writes it into the JOB_FAILURES artifact and this model serves it back
+	// unchanged; field order is the wire order.
+	PageFailures *PageFailures `json:"page_failures,omitempty"`
 }
 
 // FailedFileNode The workflow step that failed a file.
@@ -1787,7 +1793,7 @@ type JobInformation struct {
 	OutputNodeFiles  *[]NodeFileMetadata  `json:"output_node_files,omitempty"`
 	ProcessingStatus *JobProcessingStatus `json:"processing_status,omitempty"`
 
-	// Reason Sanitized failure reason for a FAILED job; None otherwise.
+	// Reason Sanitized failure reason, when one was recorded: a FAILED job usually has one, and a COMPLETED job in which every discovered file failed has one once its counts have settled. None otherwise.
 	Reason        *string                 `json:"reason,omitempty"`
 	Runtime       *openapi_types.Duration `json:"runtime,omitempty"`
 	Status        JobStatus               `json:"status"`
@@ -2171,6 +2177,26 @@ type OutlookSourceConnectorConfigInput struct {
 	Tenant               *string                    `json:"tenant,omitempty"`
 	UserEmail            string                     `json:"user_email"`
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
+}
+
+// PageFailureReason A sanitized per-reason count within a page_failures envelope.
+type PageFailureReason struct {
+	Code  string `json:"code"`
+	Count int    `json:"count"`
+}
+
+// PageFailures Per-page partition-failure detail stored beside a failed record's `error`.
+//
+// The producer writes it into the JOB_FAILURES artifact and this model serves it back
+// unchanged; field order is the wire order.
+type PageFailures struct {
+	FailedPageCount   int                  `json:"failed_page_count"`
+	FailedPageIndices []int                `json:"failed_page_indices"`
+	PageIndexBase     int                  `json:"page_index_base"`
+	Reasons           *[]PageFailureReason `json:"reasons,omitempty"`
+	TotalPages        *int                 `json:"total_pages,omitempty"`
+	Truncated         *bool                `json:"truncated,omitempty"`
+	Version           int                  `json:"version"`
 }
 
 // PineconeDestinationConnectorConfig defines model for PineconeDestinationConnectorConfig.

@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.1, 2026-12-02
+
+- Added `PageFailures` with the fields `FailedPageCount`, `FailedPageIndices`, `PageIndexBase`, `Reasons` (`*[]PageFailureReason`), `TotalPages` (`*int`), `Truncated` (`*bool`) and `Version`. It carries per-page partition failure detail.
+- Added `PageFailureReason` with the fields `Code` and `Count`. It holds a sanitized per-reason count.
+- Added `FailedFile.PageFailures` (`*PageFailures`), sent as `page_failures` when set.
+- Updated the doc comment on `JobInformation.Reason`. A COMPLETED job in which every discovered file failed can now carry a reason too.
+
 ## v0.4.0, 2026-11-25
 
 - Changed `DropboxSourceConnectorConfig.Token` from `string` to `*string`. Callers that assign or read `Token` must pass or dereference a pointer.
