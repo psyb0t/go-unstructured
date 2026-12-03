@@ -154,9 +154,13 @@ type PartitionParameters struct {
 	ChunkingStrategy *string `json:"chunking_strategy,omitempty"`
 
 	// CombineUnderNChars If chunking strategy is set, combine elements until a section reaches a length of n chars. Default: 500
+	//
+	// Example: 500
 	CombineUnderNChars *int `json:"combine_under_n_chars,omitempty"`
 
 	// ContentType A hint about the content type to use (such as text/markdown), when there are problems processing a specific file. This value is a MIME type in the format type/subtype.
+	//
+	// Example: text/markdown
 	ContentType *string `json:"content_type,omitempty"`
 
 	// ContextualChunkingAuth JSON-encoded auth credentials for the contextual chunking provider. Structure depends on the provider.
@@ -169,12 +173,18 @@ type PartitionParameters struct {
 	Coordinates *bool `json:"coordinates,omitempty"`
 
 	// DoNotBreakSimilarityOnFooterHeader When `True`, footer, header, and page number are always considered similar to the text before them for chunk by similarity method. This allows chunk by similarity to connect contents across page better.
+	//
+	// Example: true
 	DoNotBreakSimilarityOnFooterHeader *bool `json:"do_not_break_similarity_on_footer_header,omitempty"`
 
 	// Encoding The encoding method used to decode the text input. Default: utf-8
+	//
+	// Example: utf-8
 	Encoding *string `json:"encoding,omitempty"`
 
 	// ExtractImageBlockTypes The types of elements to extract, for use in extracting image blocks as base64 encoded data stored in metadata fields.
+	//
+	// Example: ["image", "table"]
 	ExtractImageBlockTypes *[]string `json:"extract_image_block_types,omitempty"`
 
 	// Files The file to extract
@@ -183,6 +193,8 @@ type PartitionParameters struct {
 	Files openapi_types.File `json:"files"`
 
 	// GzUncompressedContentType If file is gzipped, use this content type after unzipping.
+	//
+	// Example: application/pdf
 	GzUncompressedContentType *string `json:"gz_uncompressed_content_type,omitempty"`
 
 	// HiResModelName The inference model used for hi_res. Default: layout_large_1.1.0 unless overridden by deployment configuration. YOLOX and layout_v1.x models are deprecated and run layout_large_1.1.0 instead; substitutions are reported in the X-Unstructured-Warnings response header.
@@ -197,60 +209,94 @@ type PartitionParameters struct {
 	IncludePageBreaks *bool `json:"include_page_breaks,omitempty"`
 
 	// IncludeSlideNotes When `True`, slide notes from .ppt and .pptx files will be included in the response. Default: `True`
+	//
+	// Example: false
 	IncludeSlideNotes *bool `json:"include_slide_notes,omitempty"`
 
 	// IsolateTable When `True`, tables are never chunked together with other elements. Default: True
+	//
+	// Example: true
 	IsolateTable *bool `json:"isolate_table,omitempty"`
 
 	// Languages The languages present in the document, for use in partitioning and/or OCR. See the Tesseract documentation for a full list of languages.
+	//
+	// Example: [eng]
 	Languages *[]string `json:"languages,omitempty"`
 
 	// MaxCharacters If chunking strategy is set, cut off new sections after reaching a length of n chars (hard max). Default: 500
+	//
+	// Example: 1500
 	MaxCharacters *int `json:"max_characters,omitempty"`
 
 	// MultipageSections If chunking strategy is set, determines if sections can span multiple sections. Default: true
 	MultipageSections *bool `json:"multipage_sections,omitempty"`
 
 	// NewAfterNChars If chunking strategy is set, cut off new sections after reaching a length of n chars (soft max). Default: 1500
+	//
+	// Example: 1500
 	NewAfterNChars *int `json:"new_after_n_chars,omitempty"`
 
 	// OcrLanguages Deprecated! The languages present in the document, for use in partitioning and/or OCR
+	//
+	// Example: [eng]
 	OcrLanguages *[]string `json:"ocr_languages,omitempty"`
 
 	// OutputFormat The format of the response. Supported formats are application/json and text/csv. Default: application/json.
+	//
+	// Example: application/json
 	OutputFormat *PartitionParametersOutputFormat `json:"output_format,omitempty"`
 
 	// Overlap Specifies the length of a string ('tail') to be drawn from each chunk and prefixed to the next chunk as a context-preserving mechanism. By default, this only applies to split-chunks where an oversized element is divided into multiple chunks by text-splitting. Must be >= 0 and less than max_characters. Default: 0
+	//
+	// Example: 20
 	Overlap *int `json:"overlap,omitempty"`
 
 	// OverlapAll When `True`, apply overlap between 'normal' chunks formed from whole elements and not subject to text-splitting. Use this with caution as it entails a certain level of 'pollution' of otherwise clean semantic chunk boundaries. Default: False
+	//
+	// Example: true
 	OverlapAll *bool `json:"overlap_all,omitempty"`
 
 	// PdfInferTableStructure Deprecated! Use skip_infer_table_types to opt out of table extraction for any file type. If False and strategy=hi_res, no Table Elements will be extracted from pdf files regardless of skip_infer_table_types contents.
 	PdfInferTableStructure *bool `json:"pdf_infer_table_structure,omitempty"`
 
 	// PdfminerCharMargin If two characters are closer together than this margin they are considered part of the same line. The margin is specified relative to the width of the character.
+	//
+	// Example: 2
 	PdfminerCharMargin *float64 `json:"pdfminer_char_margin,omitempty"`
 
 	// PdfminerLineMargin If two lines are close together they are considered to be part of the same paragraph. The margin is specified relative to the height of a line.
+	//
+	// Example: 0.5
 	PdfminerLineMargin *float64 `json:"pdfminer_line_margin,omitempty"`
 
 	// PdfminerLineOverlap If two characters have more overlap than this they are considered to be on the same line. The overlap is specified relative to the minimum height of both characters.
+	//
+	// Example: 0.5
 	PdfminerLineOverlap *float64 `json:"pdfminer_line_overlap,omitempty"`
 
 	// PdfminerWordMargin If two characters on the same line are further apart than this margin then they are considered to be two separate words, and an intermediate space will be added for readability. The margin is specified relative to the width of the character.
+	//
+	// Example: 0.1
 	PdfminerWordMargin *float64 `json:"pdfminer_word_margin,omitempty"`
 
 	// SimilarityThreshold A value between 0.0 and 1.0 describing the minimum similarity two elements must have to be included in the same chunk. Note that similar elements may be separated to meet chunk-size criteria; this value can only guarantees that two elements with similarity below the threshold will appear in separate chunks.
+	//
+	// Example: 0.5
 	SimilarityThreshold *float64 `json:"similarity_threshold,omitempty"`
 
 	// SkipInferTableTypes The document types that you want to skip table extraction with. Default: []
+	//
+	// Example: ['pdf', 'jpg', 'png']
 	SkipInferTableTypes *[]string `json:"skip_infer_table_types,omitempty"`
 
 	// SkipTableChunking When `True`, tables are not chunked and always kept unchanged. Default: False
+	//
+	// Example: true
 	SkipTableChunking *bool `json:"skip_table_chunking,omitempty"`
 
 	// StartingPageNumber When PDF is split into pages before sending it into the API, providing this information will allow the page number to be assigned correctly. Introduced in 1.0.27.
+	//
+	// Example: 3
 	StartingPageNumber *int `json:"starting_page_number,omitempty"`
 
 	// Strategy The strategy to use for partitioning PDF/image. Options are fast, hi_res, auto. Default: hi_res
@@ -259,12 +305,16 @@ type PartitionParameters struct {
 	Strategy *PartitionParametersStrategy `json:"strategy,omitempty"`
 
 	// TableOcrAgent The OCR agent to use for table ocr inference.
+	//
+	// Example: false
 	TableOcrAgent *string `json:"table_ocr_agent,omitempty"`
 
 	// TrackingEnabled Tracking enabled
 	TrackingEnabled *bool `json:"tracking_enabled,omitempty"`
 
 	// UniqueElementIds When `True`, assign UUIDs to element IDs, which guarantees their uniqueness (useful when using them as primary keys in database). Otherwise a SHA-256 of element text is used. Default: `False`
+	//
+	// Example: true
 	UniqueElementIds *bool `json:"unique_element_ids,omitempty"`
 
 	// VlmModel The VLM Model to use.
@@ -282,6 +332,8 @@ type PartitionParameters struct {
 }
 
 // PartitionParametersOutputFormat The format of the response. Supported formats are application/json and text/csv. Default: application/json.
+//
+// Example: application/json
 type PartitionParametersOutputFormat string
 
 // PartitionParametersStrategy The strategy to use for partitioning PDF/image. Options are fast, hi_res, auto. Default: hi_res

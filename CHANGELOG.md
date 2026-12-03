@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.2, 2026-12-03
+
+- Added `Extensions` (`*[]string`) to `SharePointSourceConnectorConfig` and `SharePointSourceConnectorConfigInput`, sent as `extensions`. It limits indexing to files with the listed extensions. Matching is case-insensitive and a leading dot is optional. Leaving it empty indexes every file.
+- The generated JSON marshal and unmarshal code for both SharePoint configs reads and writes `extensions`.
+- Added example values to the doc comments of `PartitionParameters` fields in the `partition` package, such as `CombineUnderNChars`, `ContentType` and `Encoding`.
+
 ## v0.4.1, 2026-12-02
 
 - Added `PageFailures` with the fields `FailedPageCount`, `FailedPageIndices`, `PageIndexBase`, `Reasons` (`*[]PageFailureReason`), `TotalPages` (`*int`), `Truncated` (`*bool`) and `Version`. It carries per-page partition failure detail.

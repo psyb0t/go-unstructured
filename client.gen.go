@@ -2404,10 +2404,13 @@ type SecretReference struct {
 
 // SharePointSourceConnectorConfig defines model for SharePointSourceConnectorConfig.
 type SharePointSourceConnectorConfig struct {
-	AuthorityUrl         *string                    `json:"authority_url,omitempty"`
-	Channels             *[]string                  `json:"channels,omitempty"`
-	ClientCred           *string                    `json:"client_cred,omitempty"`
-	ClientId             *string                    `json:"client_id,omitempty"`
+	AuthorityUrl *string   `json:"authority_url,omitempty"`
+	Channels     *[]string `json:"channels,omitempty"`
+	ClientCred   *string   `json:"client_cred,omitempty"`
+	ClientId     *string   `json:"client_id,omitempty"`
+
+	// Extensions Only index files with one of these extensions (e.g. pdf, docx, mp4). Case-insensitive; a leading dot is optional. Leave empty to index every file.
+	Extensions           *[]string                  `json:"extensions,omitempty"`
 	OauthToken           *string                    `json:"oauth_token,omitempty"`
 	Path                 *string                    `json:"path,omitempty"`
 	Recursive            bool                       `json:"recursive"`
@@ -2421,10 +2424,13 @@ type SharePointSourceConnectorConfig struct {
 
 // SharePointSourceConnectorConfigInput defines model for SharePointSourceConnectorConfigInput.
 type SharePointSourceConnectorConfigInput struct {
-	AuthorityUrl         *string                    `json:"authority_url,omitempty"`
-	Channels             *[]string                  `json:"channels,omitempty"`
-	ClientCred           *string                    `json:"client_cred,omitempty"`
-	ClientId             *string                    `json:"client_id,omitempty"`
+	AuthorityUrl *string   `json:"authority_url,omitempty"`
+	Channels     *[]string `json:"channels,omitempty"`
+	ClientCred   *string   `json:"client_cred,omitempty"`
+	ClientId     *string   `json:"client_id,omitempty"`
+
+	// Extensions Only index files with one of these extensions (e.g. pdf, docx, mp4). Case-insensitive; a leading dot is optional. Leave empty to index every file.
+	Extensions           *[]string                  `json:"extensions,omitempty"`
 	OauthToken           *string                    `json:"oauth_token,omitempty"`
 	Path                 *string                    `json:"path,omitempty"`
 	Recursive            *bool                      `json:"recursive,omitempty"`
@@ -13154,6 +13160,14 @@ func (a *SharePointSourceConnectorConfig) UnmarshalJSON(b []byte) error {
 		delete(object, "client_id")
 	}
 
+	if raw, found := object["extensions"]; found {
+		err = json.Unmarshal(raw, &a.Extensions)
+		if err != nil {
+			return fmt.Errorf("error reading 'extensions': %w", err)
+		}
+		delete(object, "extensions")
+	}
+
 	if raw, found := object["oauth_token"]; found {
 		err = json.Unmarshal(raw, &a.OauthToken)
 		if err != nil {
@@ -13262,6 +13276,13 @@ func (a SharePointSourceConnectorConfig) MarshalJSON() ([]byte, error) {
 		object["client_id"], err = json.Marshal(a.ClientId)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'client_id': %w", err)
+		}
+	}
+
+	if a.Extensions != nil {
+		object["extensions"], err = json.Marshal(a.Extensions)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'extensions': %w", err)
 		}
 	}
 
@@ -13383,6 +13404,14 @@ func (a *SharePointSourceConnectorConfigInput) UnmarshalJSON(b []byte) error {
 		delete(object, "client_id")
 	}
 
+	if raw, found := object["extensions"]; found {
+		err = json.Unmarshal(raw, &a.Extensions)
+		if err != nil {
+			return fmt.Errorf("error reading 'extensions': %w", err)
+		}
+		delete(object, "extensions")
+	}
+
 	if raw, found := object["oauth_token"]; found {
 		err = json.Unmarshal(raw, &a.OauthToken)
 		if err != nil {
@@ -13491,6 +13520,13 @@ func (a SharePointSourceConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		object["client_id"], err = json.Marshal(a.ClientId)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'client_id': %w", err)
+		}
+	}
+
+	if a.Extensions != nil {
+		object["extensions"], err = json.Marshal(a.Extensions)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'extensions': %w", err)
 		}
 	}
 
