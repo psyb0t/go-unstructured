@@ -1370,6 +1370,9 @@ type FailedFile struct {
 	Document string `json:"document"`
 	Error    string `json:"error"`
 
+	// ErrorReason A stable, machine-readable class for why this file failed, such as `encrypted_pdf`. An open string: new values can appear, so treat unknown ones as a generic failure. Omitted when the failure has no class.
+	ErrorReason *string `json:"error_reason,omitempty"`
+
 	// Node The workflow step that failed a file.
 	//
 	// ``type`` is the stage in the ordinary sense -- ``partition``, ``chunk``,
@@ -1386,6 +1389,9 @@ type FailedFile struct {
 	// The producer writes it into the JOB_FAILURES artifact and this model serves it back
 	// unchanged; field order is the wire order.
 	PageFailures *PageFailures `json:"page_failures,omitempty"`
+
+	// Retryable Whether running this file again can succeed. `false` means the file itself must change. Omitted when it is not known.
+	Retryable *bool `json:"retryable,omitempty"`
 }
 
 // FailedFileNode The workflow step that failed a file.
@@ -1708,11 +1714,14 @@ type JobDetails struct {
 	// absence of a value as a guarantee, and a job FAILED for some other reason (a failed
 	// document, a preflight rejection) carries none of these. New members may be added; treat
 	// an unrecognised one as "an issue was detected, of a kind this client does not know".
-	CompletionIssue  *JobCompletionIssue `json:"completion_issue,omitempty"`
-	Id               openapi_types.UUID  `json:"id"`
-	Message          *string             `json:"message,omitempty"`
-	NodeStats        []JobNodeDetails    `json:"node_stats"`
-	ProcessingStatus JobProcessingStatus `json:"processing_status"`
+	CompletionIssue *JobCompletionIssue `json:"completion_issue,omitempty"`
+	Id              openapi_types.UUID  `json:"id"`
+
+	// JobDag The workflow graph this job ran: `nodes` (each with `id`, `name`, `type`, `subtype` and `settings`), `edges`, and `workflow_settings`. Captured when the job was scheduled, after any run overrides were applied, and never updated, so it is what ran even if the workflow was edited or deleted since. Secret values in settings are redacted. `workflow_settings.settings.request_source` says how the run was started (`platform-api` for the API, `transform-ui` for the console, `platform-scheduler` for a schedule). Null or empty when no graph was recorded for the job.
+	JobDag           *map[string]json.RawMessage `json:"job_dag,omitempty"`
+	Message          *string                     `json:"message,omitempty"`
+	NodeStats        []JobNodeDetails            `json:"node_stats"`
+	ProcessingStatus JobProcessingStatus         `json:"processing_status"`
 
 	// Progress Why this job is not finished yet, as of `as_of`. Advisory: a heuristic read of
 	// per-node counters, not a contract, and not the clock that terminates a job.

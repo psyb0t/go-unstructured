@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.3, 2026-12-08
+
+- Added `ErrorReason` (`*string`) to `FailedFile`, sent as `error_reason`. It is a machine-readable class for why a file failed, such as `encrypted_pdf`. The value set is open, so treat unknown values as a generic failure.
+- Added `Retryable` (`*bool`) to `FailedFile`, sent as `retryable`. `false` means the file itself must change before a rerun can succeed. It is nil when unknown.
+- Added `JobDag` (`*map[string]json.RawMessage`) to `JobDetails`, sent as `job_dag`. It holds the workflow graph the job ran, with `nodes`, `edges` and `workflow_settings`, and redacts secret values.
+
 ## v0.4.2, 2026-12-03
 
 - Added `Extensions` (`*[]string`) to `SharePointSourceConnectorConfig` and `SharePointSourceConnectorConfigInput`, sent as `extensions`. It limits indexing to files with the listed extensions. Matching is case-insensitive and a leading dot is optional. Leaving it empty indexes every file.
