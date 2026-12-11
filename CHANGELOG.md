@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.4, 2026-12-11
+
+- Updated the development image in `Dockerfile.dev` from Go 1.26.11 to Go 1.26.12, pinned by digest. Go 1.26.12 fixes three `net/http` vulnerabilities that `make sec` reported.
+- The generated clients and the public API are unchanged.
+
 ## v0.4.3, 2026-12-08
 
 - Added `ErrorReason` (`*string`) to `FailedFile`, sent as `error_reason`. It is a machine-readable class for why a file failed, such as `encrypted_pdf`. The value set is open, so treat unknown values as a generic failure.
