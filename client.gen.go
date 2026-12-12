@@ -2609,13 +2609,25 @@ type TemplateNode struct {
 
 // TeradataDestinationConnectorConfig defines model for TeradataDestinationConnectorConfig.
 type TeradataDestinationConnectorConfig struct {
-	BatchSize   *int    `json:"batch_size,omitempty"`
-	Database    *string `json:"database,omitempty"`
-	DbsPort     *int    `json:"dbs_port,omitempty"`
-	Host        string  `json:"host"`
-	Password    *string `json:"password,omitempty"`
-	RecordIdKey *string `json:"record_id_key,omitempty"`
-	TableName   *string `json:"table_name,omitempty"`
+	BatchSize *int `json:"batch_size,omitempty"`
+
+	// ClientId OAuth client ID, for client credentials.
+	ClientId *string `json:"client_id,omitempty"`
+
+	// ClientSecret OAuth client secret, for client credentials.
+	ClientSecret *string `json:"client_secret,omitempty"`
+	Database     *string `json:"database,omitempty"`
+	DbsPort      *int    `json:"dbs_port,omitempty"`
+	Host         string  `json:"host"`
+	Password     *string `json:"password,omitempty"`
+	RecordIdKey  *string `json:"record_id_key,omitempty"`
+
+	// Scope OAuth scope to request, for client credentials.
+	Scope     *string `json:"scope,omitempty"`
+	TableName *string `json:"table_name,omitempty"`
+
+	// TokenUrl The identity provider's OAuth 2.0 token endpoint (https), for client credentials.
+	TokenUrl *string `json:"token_url,omitempty"`
 
 	// UseSignedInUser Log on to the database as the signed-in Unstructured user, with that user's identity provider token. Takes no other credential.
 	UseSignedInUser      *bool                      `json:"use_signed_in_user,omitempty"`
@@ -2625,19 +2637,31 @@ type TeradataDestinationConnectorConfig struct {
 
 // TeradataDestinationConnectorConfigInput defines model for TeradataDestinationConnectorConfigInput.
 type TeradataDestinationConnectorConfigInput struct {
-	BatchSize *int    `json:"batch_size,omitempty"`
-	Database  *string `json:"database,omitempty"`
-	DbsPort   *int    `json:"dbs_port,omitempty"`
-	Host      string  `json:"host"`
+	BatchSize *int `json:"batch_size,omitempty"`
+
+	// ClientId OAuth client ID, for client credentials.
+	ClientId *string `json:"client_id,omitempty"`
+
+	// ClientSecret OAuth client secret, for client credentials.
+	ClientSecret *string `json:"client_secret,omitempty"`
+	Database     *string `json:"database,omitempty"`
+	DbsPort      *int    `json:"dbs_port,omitempty"`
+	Host         string  `json:"host"`
 
 	// MetadataAsJson Write element metadata as one JSON value in the table's `metadata` column. Required for the table the connector creates, which has a single `metadata` column; leave false only for a table with one column per metadata field. Resend it on every update that sends a config: one that omits it sets it back to false.
 	MetadataAsJson *bool   `json:"metadata_as_json,omitempty"`
 	Password       *string `json:"password,omitempty"`
 	RecordIdKey    *string `json:"record_id_key,omitempty"`
 
+	// Scope OAuth scope to request, for client credentials.
+	Scope *string `json:"scope,omitempty"`
+
 	// SkipEmptyTextElements Drop elements whose text is missing or only whitespace before they are written, so the table has no empty-text rows. This also drops the Extract node's `extracted_data`, which is carried only by such a row (the `DocumentData` element), so it does not reach the table. Resend it on every update that sends a config: one that omits it sets it back to false.
 	SkipEmptyTextElements *bool   `json:"skip_empty_text_elements,omitempty"`
 	TableName             *string `json:"table_name,omitempty"`
+
+	// TokenUrl The identity provider's OAuth 2.0 token endpoint (https), for client credentials.
+	TokenUrl *string `json:"token_url,omitempty"`
 
 	// UseSignedInUser Log on to the database as the signed-in Unstructured user, with that user's identity provider token. Takes no other credential.
 	UseSignedInUser      *bool                      `json:"use_signed_in_user,omitempty"`
@@ -2647,14 +2671,26 @@ type TeradataDestinationConnectorConfigInput struct {
 
 // TeradataSourceConnectorConfig defines model for TeradataSourceConnectorConfig.
 type TeradataSourceConnectorConfig struct {
-	BatchSize *int      `json:"batch_size,omitempty"`
-	Database  *string   `json:"database,omitempty"`
-	DbsPort   *int      `json:"dbs_port,omitempty"`
-	Fields    *[]string `json:"fields,omitempty"`
-	Host      string    `json:"host"`
-	IdColumn  *string   `json:"id_column,omitempty"`
-	Password  *string   `json:"password,omitempty"`
-	TableName string    `json:"table_name"`
+	BatchSize *int `json:"batch_size,omitempty"`
+
+	// ClientId OAuth client ID, for client credentials.
+	ClientId *string `json:"client_id,omitempty"`
+
+	// ClientSecret OAuth client secret, for client credentials.
+	ClientSecret *string   `json:"client_secret,omitempty"`
+	Database     *string   `json:"database,omitempty"`
+	DbsPort      *int      `json:"dbs_port,omitempty"`
+	Fields       *[]string `json:"fields,omitempty"`
+	Host         string    `json:"host"`
+	IdColumn     *string   `json:"id_column,omitempty"`
+	Password     *string   `json:"password,omitempty"`
+
+	// Scope OAuth scope to request, for client credentials.
+	Scope     *string `json:"scope,omitempty"`
+	TableName string  `json:"table_name"`
+
+	// TokenUrl The identity provider's OAuth 2.0 token endpoint (https), for client credentials.
+	TokenUrl *string `json:"token_url,omitempty"`
 
 	// UseSignedInUser Log on to the database as the signed-in Unstructured user, with that user's identity provider token. Takes no other credential.
 	UseSignedInUser      *bool                      `json:"use_signed_in_user,omitempty"`
@@ -2664,14 +2700,26 @@ type TeradataSourceConnectorConfig struct {
 
 // TeradataSourceConnectorConfigInput defines model for TeradataSourceConnectorConfigInput.
 type TeradataSourceConnectorConfigInput struct {
-	BatchSize *int      `json:"batch_size,omitempty"`
-	Database  *string   `json:"database,omitempty"`
-	DbsPort   *int      `json:"dbs_port,omitempty"`
-	Fields    *[]string `json:"fields,omitempty"`
-	Host      string    `json:"host"`
-	IdColumn  *string   `json:"id_column,omitempty"`
-	Password  *string   `json:"password,omitempty"`
-	TableName string    `json:"table_name"`
+	BatchSize *int `json:"batch_size,omitempty"`
+
+	// ClientId OAuth client ID, for client credentials.
+	ClientId *string `json:"client_id,omitempty"`
+
+	// ClientSecret OAuth client secret, for client credentials.
+	ClientSecret *string   `json:"client_secret,omitempty"`
+	Database     *string   `json:"database,omitempty"`
+	DbsPort      *int      `json:"dbs_port,omitempty"`
+	Fields       *[]string `json:"fields,omitempty"`
+	Host         string    `json:"host"`
+	IdColumn     *string   `json:"id_column,omitempty"`
+	Password     *string   `json:"password,omitempty"`
+
+	// Scope OAuth scope to request, for client credentials.
+	Scope     *string `json:"scope,omitempty"`
+	TableName string  `json:"table_name"`
+
+	// TokenUrl The identity provider's OAuth 2.0 token endpoint (https), for client credentials.
+	TokenUrl *string `json:"token_url,omitempty"`
 
 	// UseSignedInUser Log on to the database as the signed-in Unstructured user, with that user's identity provider token. Takes no other credential.
 	UseSignedInUser      *bool                      `json:"use_signed_in_user,omitempty"`
@@ -14725,6 +14773,22 @@ func (a *TeradataDestinationConnectorConfig) UnmarshalJSON(b []byte) error {
 		delete(object, "batch_size")
 	}
 
+	if raw, found := object["client_id"]; found {
+		err = json.Unmarshal(raw, &a.ClientId)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_id': %w", err)
+		}
+		delete(object, "client_id")
+	}
+
+	if raw, found := object["client_secret"]; found {
+		err = json.Unmarshal(raw, &a.ClientSecret)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_secret': %w", err)
+		}
+		delete(object, "client_secret")
+	}
+
 	if raw, found := object["database"]; found {
 		err = json.Unmarshal(raw, &a.Database)
 		if err != nil {
@@ -14765,12 +14829,28 @@ func (a *TeradataDestinationConnectorConfig) UnmarshalJSON(b []byte) error {
 		delete(object, "record_id_key")
 	}
 
+	if raw, found := object["scope"]; found {
+		err = json.Unmarshal(raw, &a.Scope)
+		if err != nil {
+			return fmt.Errorf("error reading 'scope': %w", err)
+		}
+		delete(object, "scope")
+	}
+
 	if raw, found := object["table_name"]; found {
 		err = json.Unmarshal(raw, &a.TableName)
 		if err != nil {
 			return fmt.Errorf("error reading 'table_name': %w", err)
 		}
 		delete(object, "table_name")
+	}
+
+	if raw, found := object["token_url"]; found {
+		err = json.Unmarshal(raw, &a.TokenUrl)
+		if err != nil {
+			return fmt.Errorf("error reading 'token_url': %w", err)
+		}
+		delete(object, "token_url")
 	}
 
 	if raw, found := object["use_signed_in_user"]; found {
@@ -14815,6 +14895,20 @@ func (a TeradataDestinationConnectorConfig) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.ClientId != nil {
+		object["client_id"], err = json.Marshal(a.ClientId)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_id': %w", err)
+		}
+	}
+
+	if a.ClientSecret != nil {
+		object["client_secret"], err = json.Marshal(a.ClientSecret)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_secret': %w", err)
+		}
+	}
+
 	if a.Database != nil {
 		object["database"], err = json.Marshal(a.Database)
 		if err != nil {
@@ -14848,10 +14942,24 @@ func (a TeradataDestinationConnectorConfig) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.Scope != nil {
+		object["scope"], err = json.Marshal(a.Scope)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'scope': %w", err)
+		}
+	}
+
 	if a.TableName != nil {
 		object["table_name"], err = json.Marshal(a.TableName)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'table_name': %w", err)
+		}
+	}
+
+	if a.TokenUrl != nil {
+		object["token_url"], err = json.Marshal(a.TokenUrl)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'token_url': %w", err)
 		}
 	}
 
@@ -14911,6 +15019,22 @@ func (a *TeradataDestinationConnectorConfigInput) UnmarshalJSON(b []byte) error 
 		delete(object, "batch_size")
 	}
 
+	if raw, found := object["client_id"]; found {
+		err = json.Unmarshal(raw, &a.ClientId)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_id': %w", err)
+		}
+		delete(object, "client_id")
+	}
+
+	if raw, found := object["client_secret"]; found {
+		err = json.Unmarshal(raw, &a.ClientSecret)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_secret': %w", err)
+		}
+		delete(object, "client_secret")
+	}
+
 	if raw, found := object["database"]; found {
 		err = json.Unmarshal(raw, &a.Database)
 		if err != nil {
@@ -14959,6 +15083,14 @@ func (a *TeradataDestinationConnectorConfigInput) UnmarshalJSON(b []byte) error 
 		delete(object, "record_id_key")
 	}
 
+	if raw, found := object["scope"]; found {
+		err = json.Unmarshal(raw, &a.Scope)
+		if err != nil {
+			return fmt.Errorf("error reading 'scope': %w", err)
+		}
+		delete(object, "scope")
+	}
+
 	if raw, found := object["skip_empty_text_elements"]; found {
 		err = json.Unmarshal(raw, &a.SkipEmptyTextElements)
 		if err != nil {
@@ -14973,6 +15105,14 @@ func (a *TeradataDestinationConnectorConfigInput) UnmarshalJSON(b []byte) error 
 			return fmt.Errorf("error reading 'table_name': %w", err)
 		}
 		delete(object, "table_name")
+	}
+
+	if raw, found := object["token_url"]; found {
+		err = json.Unmarshal(raw, &a.TokenUrl)
+		if err != nil {
+			return fmt.Errorf("error reading 'token_url': %w", err)
+		}
+		delete(object, "token_url")
 	}
 
 	if raw, found := object["use_signed_in_user"]; found {
@@ -15017,6 +15157,20 @@ func (a TeradataDestinationConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.ClientId != nil {
+		object["client_id"], err = json.Marshal(a.ClientId)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_id': %w", err)
+		}
+	}
+
+	if a.ClientSecret != nil {
+		object["client_secret"], err = json.Marshal(a.ClientSecret)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_secret': %w", err)
+		}
+	}
+
 	if a.Database != nil {
 		object["database"], err = json.Marshal(a.Database)
 		if err != nil {
@@ -15057,6 +15211,13 @@ func (a TeradataDestinationConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.Scope != nil {
+		object["scope"], err = json.Marshal(a.Scope)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'scope': %w", err)
+		}
+	}
+
 	if a.SkipEmptyTextElements != nil {
 		object["skip_empty_text_elements"], err = json.Marshal(a.SkipEmptyTextElements)
 		if err != nil {
@@ -15068,6 +15229,13 @@ func (a TeradataDestinationConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		object["table_name"], err = json.Marshal(a.TableName)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'table_name': %w", err)
+		}
+	}
+
+	if a.TokenUrl != nil {
+		object["token_url"], err = json.Marshal(a.TokenUrl)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'token_url': %w", err)
 		}
 	}
 
@@ -15127,6 +15295,22 @@ func (a *TeradataSourceConnectorConfig) UnmarshalJSON(b []byte) error {
 		delete(object, "batch_size")
 	}
 
+	if raw, found := object["client_id"]; found {
+		err = json.Unmarshal(raw, &a.ClientId)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_id': %w", err)
+		}
+		delete(object, "client_id")
+	}
+
+	if raw, found := object["client_secret"]; found {
+		err = json.Unmarshal(raw, &a.ClientSecret)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_secret': %w", err)
+		}
+		delete(object, "client_secret")
+	}
+
 	if raw, found := object["database"]; found {
 		err = json.Unmarshal(raw, &a.Database)
 		if err != nil {
@@ -15175,12 +15359,28 @@ func (a *TeradataSourceConnectorConfig) UnmarshalJSON(b []byte) error {
 		delete(object, "password")
 	}
 
+	if raw, found := object["scope"]; found {
+		err = json.Unmarshal(raw, &a.Scope)
+		if err != nil {
+			return fmt.Errorf("error reading 'scope': %w", err)
+		}
+		delete(object, "scope")
+	}
+
 	if raw, found := object["table_name"]; found {
 		err = json.Unmarshal(raw, &a.TableName)
 		if err != nil {
 			return fmt.Errorf("error reading 'table_name': %w", err)
 		}
 		delete(object, "table_name")
+	}
+
+	if raw, found := object["token_url"]; found {
+		err = json.Unmarshal(raw, &a.TokenUrl)
+		if err != nil {
+			return fmt.Errorf("error reading 'token_url': %w", err)
+		}
+		delete(object, "token_url")
 	}
 
 	if raw, found := object["use_signed_in_user"]; found {
@@ -15225,6 +15425,20 @@ func (a TeradataSourceConnectorConfig) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.ClientId != nil {
+		object["client_id"], err = json.Marshal(a.ClientId)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_id': %w", err)
+		}
+	}
+
+	if a.ClientSecret != nil {
+		object["client_secret"], err = json.Marshal(a.ClientSecret)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_secret': %w", err)
+		}
+	}
+
 	if a.Database != nil {
 		object["database"], err = json.Marshal(a.Database)
 		if err != nil {
@@ -15265,9 +15479,23 @@ func (a TeradataSourceConnectorConfig) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.Scope != nil {
+		object["scope"], err = json.Marshal(a.Scope)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'scope': %w", err)
+		}
+	}
+
 	object["table_name"], err = json.Marshal(a.TableName)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'table_name': %w", err)
+	}
+
+	if a.TokenUrl != nil {
+		object["token_url"], err = json.Marshal(a.TokenUrl)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'token_url': %w", err)
+		}
 	}
 
 	if a.UseSignedInUser != nil {
@@ -15326,6 +15554,22 @@ func (a *TeradataSourceConnectorConfigInput) UnmarshalJSON(b []byte) error {
 		delete(object, "batch_size")
 	}
 
+	if raw, found := object["client_id"]; found {
+		err = json.Unmarshal(raw, &a.ClientId)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_id': %w", err)
+		}
+		delete(object, "client_id")
+	}
+
+	if raw, found := object["client_secret"]; found {
+		err = json.Unmarshal(raw, &a.ClientSecret)
+		if err != nil {
+			return fmt.Errorf("error reading 'client_secret': %w", err)
+		}
+		delete(object, "client_secret")
+	}
+
 	if raw, found := object["database"]; found {
 		err = json.Unmarshal(raw, &a.Database)
 		if err != nil {
@@ -15374,12 +15618,28 @@ func (a *TeradataSourceConnectorConfigInput) UnmarshalJSON(b []byte) error {
 		delete(object, "password")
 	}
 
+	if raw, found := object["scope"]; found {
+		err = json.Unmarshal(raw, &a.Scope)
+		if err != nil {
+			return fmt.Errorf("error reading 'scope': %w", err)
+		}
+		delete(object, "scope")
+	}
+
 	if raw, found := object["table_name"]; found {
 		err = json.Unmarshal(raw, &a.TableName)
 		if err != nil {
 			return fmt.Errorf("error reading 'table_name': %w", err)
 		}
 		delete(object, "table_name")
+	}
+
+	if raw, found := object["token_url"]; found {
+		err = json.Unmarshal(raw, &a.TokenUrl)
+		if err != nil {
+			return fmt.Errorf("error reading 'token_url': %w", err)
+		}
+		delete(object, "token_url")
 	}
 
 	if raw, found := object["use_signed_in_user"]; found {
@@ -15424,6 +15684,20 @@ func (a TeradataSourceConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.ClientId != nil {
+		object["client_id"], err = json.Marshal(a.ClientId)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_id': %w", err)
+		}
+	}
+
+	if a.ClientSecret != nil {
+		object["client_secret"], err = json.Marshal(a.ClientSecret)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'client_secret': %w", err)
+		}
+	}
+
 	if a.Database != nil {
 		object["database"], err = json.Marshal(a.Database)
 		if err != nil {
@@ -15464,9 +15738,23 @@ func (a TeradataSourceConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.Scope != nil {
+		object["scope"], err = json.Marshal(a.Scope)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'scope': %w", err)
+		}
+	}
+
 	object["table_name"], err = json.Marshal(a.TableName)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'table_name': %w", err)
+	}
+
+	if a.TokenUrl != nil {
+		object["token_url"], err = json.Marshal(a.TokenUrl)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'token_url': %w", err)
+		}
 	}
 
 	if a.UseSignedInUser != nil {

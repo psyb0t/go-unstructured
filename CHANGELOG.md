@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.5, 2026-12-12
+
+- Added `ClientId`, `ClientSecret`, `Scope` and `TokenUrl` (all `*string`) to `TeradataSourceConnectorConfig`, `TeradataSourceConnectorConfigInput`, `TeradataDestinationConnectorConfig` and `TeradataDestinationConnectorConfigInput`, sent as `client_id`, `client_secret`, `scope` and `token_url`. They set up OAuth client credentials logon, where `TokenUrl` is the https token endpoint of the identity provider.
+- The generated JSON marshal and unmarshal code for the four Teradata configs reads and writes the new fields.
+- No existing field was removed or changed.
+
 ## v0.4.4, 2026-12-11
 
 - Updated the development image in `Dockerfile.dev` from Go 1.26.11 to Go 1.26.12, pinned by digest. Go 1.26.12 fixes three `net/http` vulnerabilities that `make sec` reported.
