@@ -774,7 +774,7 @@ type AccountConsumed struct {
 	// StrategiesCountedFrom Only with `split=strategy`: from here on every counted page is in the split; pages before it may be `unattributed`. Left out if the split never started.
 	StrategiesCountedFrom *time.Time `json:"strategies_counted_from,omitempty"`
 
-	// Unit Unit of `quantity`. Today only `pages`.
+	// Unit Unit of `quantity`: `pages`, `audio_minutes` or `video_minutes`.
 	Unit string `json:"unit"`
 }
 
@@ -2307,9 +2307,9 @@ type QdrantCloudDestinationConnectorConfigInput struct {
 type RedisDestinationConnectorConfig struct {
 	BatchSize            int                        `json:"batch_size"`
 	Database             int                        `json:"database"`
-	Host                 string                     `json:"host"`
+	Host                 *string                    `json:"host,omitempty"`
 	Password             *string                    `json:"password,omitempty"`
-	Port                 int                        `json:"port"`
+	Port                 *int                       `json:"port,omitempty"`
 	Ssl                  bool                       `json:"ssl"`
 	Uri                  *string                    `json:"uri,omitempty"`
 	Username             *string                    `json:"username,omitempty"`
@@ -2320,7 +2320,7 @@ type RedisDestinationConnectorConfig struct {
 type RedisDestinationConnectorConfigInput struct {
 	BatchSize            *int                       `json:"batch_size,omitempty"`
 	Database             *int                       `json:"database,omitempty"`
-	Host                 string                     `json:"host"`
+	Host                 *string                    `json:"host,omitempty"`
 	Password             *string                    `json:"password,omitempty"`
 	Port                 *int                       `json:"port,omitempty"`
 	Ssl                  *bool                      `json:"ssl,omitempty"`
@@ -2799,6 +2799,9 @@ type UpdateSourceConnector_Config struct {
 type UpdateWorkflow struct {
 	DestinationId *string `json:"destination_id,omitempty"`
 
+	// DestinationIds Destination connectors to bind, replacing the workflow's current destinations. Mutually exclusive with `destination_id`.
+	DestinationIds *[]string `json:"destination_ids,omitempty"`
+
 	// Key New workspace level identifier for the workflow. Omit or send null to leave it unchanged. A template's key cannot change. 1-63 characters, lowercase alphanumeric and hyphens, no consecutive/leading/trailing hyphens, not UUID-shaped. Requests that address the workflow by its old key return 404 after a rename, and importing an artifact that still carries the old key creates a new workflow.
 	//
 	// Example: invoice-processing-v3
@@ -2808,8 +2811,11 @@ type UpdateWorkflow struct {
 	Schedule     *UpdateWorkflowSchedule `json:"schedule,omitempty"`
 
 	// SkipPreflight Skip the job preflight check for this workflow. Omit to leave the current value unchanged.
-	SkipPreflight *bool           `json:"skip_preflight,omitempty"`
-	SourceId      *string         `json:"source_id,omitempty"`
+	SkipPreflight *bool   `json:"skip_preflight,omitempty"`
+	SourceId      *string `json:"source_id,omitempty"`
+
+	// SourceIds Source connectors to bind, replacing the workflow's current sources. Mutually exclusive with `source_id`.
+	SourceIds     *[]string       `json:"source_ids,omitempty"`
 	State         *WorkflowState  `json:"state,omitempty"`
 	TemplateId    *string         `json:"template_id,omitempty"`
 	WorkflowNodes *[]WorkflowNode `json:"workflow_nodes,omitempty"`
@@ -3013,7 +3019,7 @@ type GetCredentialAccountApiV1AccountGetParams struct {
 
 // GetAccountConsumedApiV1AccountsAccountIdConsumedGetParams defines parameters for GetAccountConsumedApiV1AccountsAccountIdConsumedGet.
 type GetAccountConsumedApiV1AccountsAccountIdConsumedGetParams struct {
-	// Unit Unit to count. Today only `pages`.
+	// Unit Unit to count: `pages`, `audio_minutes` or `video_minutes`.
 	Unit string `form:"unit" json:"unit"`
 
 	// Start Start of the window, RFC 3339. Counted in whole UTC days: the day containing `start` counts in full.
@@ -3025,7 +3031,7 @@ type GetAccountConsumedApiV1AccountsAccountIdConsumedGetParams struct {
 	// Breakdown `day` adds `days`: the quantity for every UTC day in the window, at most 366 days.
 	Breakdown *GetAccountConsumedApiV1AccountsAccountIdConsumedGetParamsBreakdown `form:"breakdown,omitempty" json:"breakdown,omitempty"`
 
-	// Split `strategy` adds `strategies` to the total, and to each of `days`: pages by processing strategy (`fast`, `hi_res`, `vlm`, `other`, `unattributed`), summing to the quantity they split. Informational: every page counts as one against the licence.
+	// Split `strategy` adds `strategies` to the total, and to each of `days`: pages by processing strategy (`fast`, `hi_res`, `vlm`, `other`, `unattributed`), summing to the quantity they split. Informational: every page counts as one against the licence. Pages only: 422 with `unit=audio_minutes` or `unit=video_minutes`.
 	Split              *GetAccountConsumedApiV1AccountsAccountIdConsumedGetParamsSplit `form:"split,omitempty" json:"split,omitempty"`
 	UnstructuredApiKey *string                                                         `json:"unstructured-api-key,omitempty"`
 }
@@ -11962,9 +11968,11 @@ func (a RedisDestinationConnectorConfig) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'database': %w", err)
 	}
 
-	object["host"], err = json.Marshal(a.Host)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'host': %w", err)
+	if a.Host != nil {
+		object["host"], err = json.Marshal(a.Host)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'host': %w", err)
+		}
 	}
 
 	if a.Password != nil {
@@ -11974,9 +11982,11 @@ func (a RedisDestinationConnectorConfig) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	object["port"], err = json.Marshal(a.Port)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'port': %w", err)
+	if a.Port != nil {
+		object["port"], err = json.Marshal(a.Port)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'port': %w", err)
+		}
 	}
 
 	object["ssl"], err = json.Marshal(a.Ssl)
@@ -12129,9 +12139,11 @@ func (a RedisDestinationConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		}
 	}
 
-	object["host"], err = json.Marshal(a.Host)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'host': %w", err)
+	if a.Host != nil {
+		object["host"], err = json.Marshal(a.Host)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'host': %w", err)
+		}
 	}
 
 	if a.Password != nil {
@@ -21384,7 +21396,7 @@ type ClientInterface interface {
 
 	// GetAccountConsumedApiV1AccountsAccountIdConsumedGet Licence-enforced consumption for an account
 	//
-	// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account.
+	// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account. `unit` is `pages`, `audio_minutes` or `video_minutes`; audio minutes are the window's total audio seconds divided by 60, rounded up once over the window, and video minutes the same for video seconds.
 	//
 	// Authenticate with an API key of any workspace in the account, or a bearer token of a member with permission to read the account's billing information. Any other account answers 403.
 	//
@@ -21392,7 +21404,7 @@ type ClientInterface interface {
 	//
 	// `breakdown=day` adds `days`, the quantity for every UTC day in the window (at most 366 days), for charting; weeks and months roll up from it.
 	//
-	// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy.
+	// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy. `split=strategy` is for `pages` only: with `unit=audio_minutes` or `unit=video_minutes` it answers 422.
 	//
 	// Call this endpoint at most 15 times per minute for each authenticated identity.
 	//
@@ -21974,7 +21986,7 @@ func (c *Client) GetCredentialAccountApiV1AccountGet(ctx context.Context, params
 
 // GetAccountConsumedApiV1AccountsAccountIdConsumedGet Licence-enforced consumption for an account
 //
-// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account.
+// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account. `unit` is `pages`, `audio_minutes` or `video_minutes`; audio minutes are the window's total audio seconds divided by 60, rounded up once over the window, and video minutes the same for video seconds.
 //
 // Authenticate with an API key of any workspace in the account, or a bearer token of a member with permission to read the account's billing information. Any other account answers 403.
 //
@@ -21982,7 +21994,7 @@ func (c *Client) GetCredentialAccountApiV1AccountGet(ctx context.Context, params
 //
 // `breakdown=day` adds `days`, the quantity for every UTC day in the window (at most 366 days), for charting; weeks and months roll up from it.
 //
-// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy.
+// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy. `split=strategy` is for `pages` only: with `unit=audio_minutes` or `unit=video_minutes` it answers 422.
 //
 // Call this endpoint at most 15 times per minute for each authenticated identity.
 //
@@ -26332,7 +26344,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAccountConsumedApiV1AccountsAccountIdConsumedGetWithResponse Licence-enforced consumption for an account
 	//
-	// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account.
+	// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account. `unit` is `pages`, `audio_minutes` or `video_minutes`; audio minutes are the window's total audio seconds divided by 60, rounded up once over the window, and video minutes the same for video seconds.
 	//
 	// Authenticate with an API key of any workspace in the account, or a bearer token of a member with permission to read the account's billing information. Any other account answers 403.
 	//
@@ -26340,7 +26352,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// `breakdown=day` adds `days`, the quantity for every UTC day in the window (at most 366 days), for charting; weeks and months roll up from it.
 	//
-	// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy.
+	// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy. `split=strategy` is for `pages` only: with `unit=audio_minutes` or `unit=video_minutes` it answers 422.
 	//
 	// Call this endpoint at most 15 times per minute for each authenticated identity.
 	//
@@ -29324,7 +29336,7 @@ func (c *ClientWithResponses) GetCredentialAccountApiV1AccountGetWithResponse(ct
 
 // GetAccountConsumedApiV1AccountsAccountIdConsumedGetWithResponse Licence-enforced consumption for an account
 //
-// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account.
+// Units an account consumed over a window: the number its licence allowance is enforced against, summed over every workspace of the account. `unit` is `pages`, `audio_minutes` or `video_minutes`; audio minutes are the window's total audio seconds divided by 60, rounded up once over the window, and video minutes the same for video seconds.
 //
 // Authenticate with an API key of any workspace in the account, or a bearer token of a member with permission to read the account's billing information. Any other account answers 403.
 //
@@ -29332,7 +29344,7 @@ func (c *ClientWithResponses) GetCredentialAccountApiV1AccountGetWithResponse(ct
 //
 // `breakdown=day` adds `days`, the quantity for every UTC day in the window (at most 366 days), for charting; weeks and months roll up from it.
 //
-// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy.
+// `split=strategy` adds `strategies`: the pages by processing strategy (`fast`, `hi_res`, `vlm`), with `other` for every other kind of page and `unattributed` for pages counted before the split began (`strategies_counted_from`) or asserted as an opening balance. The five always sum to the quantity they split. The split is informational: the licence counts every page as one, whatever its strategy. `split=strategy` is for `pages` only: with `unit=audio_minutes` or `unit=video_minutes` it answers 422.
 //
 // Call this endpoint at most 15 times per minute for each authenticated identity.
 //

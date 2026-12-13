@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.0, 2026-12-13
+
+- Changed `Host` from `string` to `*string` and `Port` from `int` to `*int` in `RedisDestinationConnectorConfig`, and `Host` from `string` to `*string` in `RedisDestinationConnectorConfigInput`. They are now optional and sent as `host` and `port` only when set. Callers must pass pointers.
+- Added `SourceIds` and `DestinationIds` (both `*[]string`) to `UpdateWorkflow`, sent as `source_ids` and `destination_ids`. They replace the workflow's bound sources and destinations, and are mutually exclusive with `source_id` and `destination_id`.
+- Updated doc comments: the usage `unit` can now be `pages`, `audio_minutes` or `video_minutes`, and `split=strategy` returns 422 for the audio and video units.
+
 ## v0.4.5, 2026-12-12
 
 - Added `ClientId`, `ClientSecret`, `Scope` and `TokenUrl` (all `*string`) to `TeradataSourceConnectorConfig`, `TeradataSourceConnectorConfigInput`, `TeradataDestinationConnectorConfig` and `TeradataDestinationConnectorConfigInput`, sent as `client_id`, `client_secret`, `scope` and `token_url`. They set up OAuth client credentials logon, where `TokenUrl` is the https token endpoint of the identity provider.
