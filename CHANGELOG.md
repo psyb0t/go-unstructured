@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.0, 2026-12-16
+
+- Removed `MongoDBConnectorConfig` and `MongoDBConnectorConfigInput`, along with their `AsMongoDBConnectorConfig`, `AsMongoDBConnectorConfigInput`, `From...` and `Merge...` union methods on the source, destination, create and update connector `_Config` types. Callers that set MongoDB configs must switch to another config type.
+- Renamed the generic map config types from `...Config21` to `...Config20`: `CreateSourceConnectorConfig21`, `CreateDestinationConnectorConfig21`, `UpdateSourceConnectorConfig21`, `UpdateDestinationConnectorConfig21`, `SourceConnectorInformationConfig21` and `DestinationConnectorInformationConfig21`. Their `As`, `From` and `Merge` methods are renamed the same way, for example `AsCreateSourceConnectorConfig20`.
+- Added `PageFailures` (`*PageFailures`) to `FileStatusNotice`, sent as `page_failures`. It lists which pages a failure or caveat covers.
+- Updated the doc comments on `PageFailures` and `FailedFile.PageFailures`.
+
 ## v0.5.0, 2026-12-13
 
 - Changed `Host` from `string` to `*string` and `Port` from `int` to `*int` in `RedisDestinationConnectorConfig`, and `Host` from `string` to `*string` in `RedisDestinationConnectorConfigInput`. They are now optional and sent as `host` and `port` only when set. Callers must pass pointers.

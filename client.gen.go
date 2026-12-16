@@ -991,8 +991,8 @@ type CreateDestinationConnector struct {
 	Type CreateDestinationConnector_Type `json:"type"`
 }
 
-// CreateDestinationConnectorConfig21 defines model for CreateDestinationConnector.Config.21.
-type CreateDestinationConnectorConfig21 map[string]json.RawMessage
+// CreateDestinationConnectorConfig20 defines model for CreateDestinationConnector.Config.20.
+type CreateDestinationConnectorConfig20 map[string]json.RawMessage
 
 // CreateDestinationConnector_Config defines model for CreateDestinationConnector.Config.
 type CreateDestinationConnector_Config struct {
@@ -1039,8 +1039,8 @@ type CreateSourceConnector struct {
 	Type CreateSourceConnector_Type `json:"type"`
 }
 
-// CreateSourceConnectorConfig21 defines model for CreateSourceConnector.Config.21.
-type CreateSourceConnectorConfig21 map[string]json.RawMessage
+// CreateSourceConnectorConfig20 defines model for CreateSourceConnector.Config.20.
+type CreateSourceConnectorConfig20 map[string]json.RawMessage
 
 // CreateSourceConnector_Config defines model for CreateSourceConnector.Config.
 type CreateSourceConnector_Config struct {
@@ -1241,8 +1241,8 @@ type DestinationConnectorInformation struct {
 	UpdatedAt *time.Time                             `json:"updated_at,omitempty"`
 }
 
-// DestinationConnectorInformationConfig21 defines model for DestinationConnectorInformation.Config.21.
-type DestinationConnectorInformationConfig21 map[string]json.RawMessage
+// DestinationConnectorInformationConfig20 defines model for DestinationConnectorInformation.Config.20.
+type DestinationConnectorInformationConfig20 map[string]json.RawMessage
 
 // DestinationConnectorInformation_Config defines model for DestinationConnectorInformation.Config.
 type DestinationConnectorInformation_Config struct {
@@ -1384,10 +1384,9 @@ type FailedFile struct {
 	// an unnamed node would take the failure list away at the moment it is needed.
 	Node FailedFileNode `json:"node"`
 
-	// PageFailures Per-page partition-failure detail stored beside a failed record's `error`.
+	// PageFailures Per-page detail: which pages a failure or caveat covers.
 	//
-	// The producer writes it into the JOB_FAILURES artifact and this model serves it back
-	// unchanged; field order is the wire order.
+	// Served back unchanged from the data plane's artifact; field order is the wire order.
 	PageFailures *PageFailures `json:"page_failures,omitempty"`
 
 	// Retryable Whether running this file again can succeed. `false` means the file itself must change. Omitted when it is not known.
@@ -1463,6 +1462,11 @@ type FileStatusNotice struct {
 
 	// NodeId Id of the workflow step that reported it. Identity only, join it against the workflow's DAG.
 	NodeId string `json:"node_id"`
+
+	// PageFailures Per-page detail: which pages a failure or caveat covers.
+	//
+	// Served back unchanged from the data plane's artifact; field order is the wire order.
+	PageFailures *PageFailures `json:"page_failures,omitempty"`
 }
 
 // FileTooLargeResponse 413 body that names the ceiling that refused the file.
@@ -2026,22 +2030,6 @@ type MilvusDestinationConnectorConfigInput struct {
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
 
-// MongoDBConnectorConfig defines model for MongoDBConnectorConfig.
-type MongoDBConnectorConfig struct {
-	Collection           string                     `json:"collection"`
-	Database             string                     `json:"database"`
-	Uri                  string                     `json:"uri"`
-	AdditionalProperties map[string]json.RawMessage `json:"-"`
-}
-
-// MongoDBConnectorConfigInput defines model for MongoDBConnectorConfigInput.
-type MongoDBConnectorConfigInput struct {
-	Collection           string                     `json:"collection"`
-	Database             string                     `json:"database"`
-	Uri                  string                     `json:"uri"`
-	AdditionalProperties map[string]json.RawMessage `json:"-"`
-}
-
 // Neo4jDestinationConnectorConfig defines model for Neo4jDestinationConnectorConfig.
 type Neo4jDestinationConnectorConfig struct {
 	BatchSize            int                        `json:"batch_size"`
@@ -2194,10 +2182,9 @@ type PageFailureReason struct {
 	Count int    `json:"count"`
 }
 
-// PageFailures Per-page partition-failure detail stored beside a failed record's `error`.
+// PageFailures Per-page detail: which pages a failure or caveat covers.
 //
-// The producer writes it into the JOB_FAILURES artifact and this model serves it back
-// unchanged; field order is the wire order.
+// Served back unchanged from the data plane's artifact; field order is the wire order.
 type PageFailures struct {
 	FailedPageCount   int                  `json:"failed_page_count"`
 	FailedPageIndices []int                `json:"failed_page_indices"`
@@ -2551,8 +2538,8 @@ type SourceConnectorInformation struct {
 	UpdatedAt *time.Time                        `json:"updated_at,omitempty"`
 }
 
-// SourceConnectorInformationConfig21 defines model for SourceConnectorInformation.Config.21.
-type SourceConnectorInformationConfig21 map[string]json.RawMessage
+// SourceConnectorInformationConfig20 defines model for SourceConnectorInformation.Config.20.
+type SourceConnectorInformationConfig20 map[string]json.RawMessage
 
 // SourceConnectorInformation_Config defines model for SourceConnectorInformation.Config.
 type SourceConnectorInformation_Config struct {
@@ -2768,8 +2755,8 @@ type UpdateDestinationConnector struct {
 	Name *string `json:"name,omitempty"`
 }
 
-// UpdateDestinationConnectorConfig21 defines model for UpdateDestinationConnector.Config.21.
-type UpdateDestinationConnectorConfig21 map[string]json.RawMessage
+// UpdateDestinationConnectorConfig20 defines model for UpdateDestinationConnector.Config.20.
+type UpdateDestinationConnectorConfig20 map[string]json.RawMessage
 
 // UpdateDestinationConnector_Config defines model for UpdateDestinationConnector.Config.
 type UpdateDestinationConnector_Config struct {
@@ -2787,8 +2774,8 @@ type UpdateSourceConnector struct {
 	Name *string `json:"name,omitempty"`
 }
 
-// UpdateSourceConnectorConfig21 defines model for UpdateSourceConnector.Config.21.
-type UpdateSourceConnectorConfig21 map[string]json.RawMessage
+// UpdateSourceConnectorConfig20 defines model for UpdateSourceConnector.Config.20.
+type UpdateSourceConnectorConfig20 map[string]json.RawMessage
 
 // UpdateSourceConnector_Config defines model for UpdateSourceConnector.Config.
 type UpdateSourceConnector_Config struct {
@@ -9293,190 +9280,6 @@ func (a MilvusDestinationConnectorConfigInput) MarshalJSON() ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'user': %w", err)
 		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for MongoDBConnectorConfig. Returns the specified
-// element and whether it was found
-func (a MongoDBConnectorConfig) Get(fieldName string) (value json.RawMessage, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for MongoDBConnectorConfig
-func (a *MongoDBConnectorConfig) Set(fieldName string, value json.RawMessage) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]json.RawMessage)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for MongoDBConnectorConfig to handle AdditionalProperties
-func (a *MongoDBConnectorConfig) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["collection"]; found {
-		err = json.Unmarshal(raw, &a.Collection)
-		if err != nil {
-			return fmt.Errorf("error reading 'collection': %w", err)
-		}
-		delete(object, "collection")
-	}
-
-	if raw, found := object["database"]; found {
-		err = json.Unmarshal(raw, &a.Database)
-		if err != nil {
-			return fmt.Errorf("error reading 'database': %w", err)
-		}
-		delete(object, "database")
-	}
-
-	if raw, found := object["uri"]; found {
-		err = json.Unmarshal(raw, &a.Uri)
-		if err != nil {
-			return fmt.Errorf("error reading 'uri': %w", err)
-		}
-		delete(object, "uri")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]json.RawMessage)
-		for fieldName, fieldBuf := range object {
-			var fieldVal json.RawMessage
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for MongoDBConnectorConfig to handle AdditionalProperties
-func (a MongoDBConnectorConfig) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["collection"], err = json.Marshal(a.Collection)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'collection': %w", err)
-	}
-
-	object["database"], err = json.Marshal(a.Database)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'database': %w", err)
-	}
-
-	object["uri"], err = json.Marshal(a.Uri)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'uri': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for MongoDBConnectorConfigInput. Returns the specified
-// element and whether it was found
-func (a MongoDBConnectorConfigInput) Get(fieldName string) (value json.RawMessage, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for MongoDBConnectorConfigInput
-func (a *MongoDBConnectorConfigInput) Set(fieldName string, value json.RawMessage) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]json.RawMessage)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for MongoDBConnectorConfigInput to handle AdditionalProperties
-func (a *MongoDBConnectorConfigInput) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["collection"]; found {
-		err = json.Unmarshal(raw, &a.Collection)
-		if err != nil {
-			return fmt.Errorf("error reading 'collection': %w", err)
-		}
-		delete(object, "collection")
-	}
-
-	if raw, found := object["database"]; found {
-		err = json.Unmarshal(raw, &a.Database)
-		if err != nil {
-			return fmt.Errorf("error reading 'database': %w", err)
-		}
-		delete(object, "database")
-	}
-
-	if raw, found := object["uri"]; found {
-		err = json.Unmarshal(raw, &a.Uri)
-		if err != nil {
-			return fmt.Errorf("error reading 'uri': %w", err)
-		}
-		delete(object, "uri")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]json.RawMessage)
-		for fieldName, fieldBuf := range object {
-			var fieldVal json.RawMessage
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for MongoDBConnectorConfigInput to handle AdditionalProperties
-func (a MongoDBConnectorConfigInput) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["collection"], err = json.Marshal(a.Collection)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'collection': %w", err)
-	}
-
-	object["database"], err = json.Marshal(a.Database)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'database': %w", err)
-	}
-
-	object["uri"], err = json.Marshal(a.Uri)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'uri': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -16533,32 +16336,6 @@ func (t *CreateDestinationConnector_Config) MergeMilvusDestinationConnectorConfi
 	return err
 }
 
-// AsMongoDBConnectorConfigInput returns the union data inside the CreateDestinationConnector_Config as a MongoDBConnectorConfigInput
-func (t CreateDestinationConnector_Config) AsMongoDBConnectorConfigInput() (MongoDBConnectorConfigInput, error) {
-	var body MongoDBConnectorConfigInput
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMongoDBConnectorConfigInput overwrites any union data inside the CreateDestinationConnector_Config as the provided MongoDBConnectorConfigInput
-func (t *CreateDestinationConnector_Config) FromMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMongoDBConnectorConfigInput performs a merge with any union data inside the CreateDestinationConnector_Config, using the provided MongoDBConnectorConfigInput
-func (t *CreateDestinationConnector_Config) MergeMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsNeo4jDestinationConnectorConfigInput returns the union data inside the CreateDestinationConnector_Config as a Neo4jDestinationConnectorConfigInput
 func (t CreateDestinationConnector_Config) AsNeo4jDestinationConnectorConfigInput() (Neo4jDestinationConnectorConfigInput, error) {
 	var body Neo4jDestinationConnectorConfigInput
@@ -16871,22 +16648,22 @@ func (t *CreateDestinationConnector_Config) MergeAzureDestinationConnectorConfig
 	return err
 }
 
-// AsCreateDestinationConnectorConfig21 returns the union data inside the CreateDestinationConnector_Config as a CreateDestinationConnectorConfig21
-func (t CreateDestinationConnector_Config) AsCreateDestinationConnectorConfig21() (CreateDestinationConnectorConfig21, error) {
-	var body CreateDestinationConnectorConfig21
+// AsCreateDestinationConnectorConfig20 returns the union data inside the CreateDestinationConnector_Config as a CreateDestinationConnectorConfig20
+func (t CreateDestinationConnector_Config) AsCreateDestinationConnectorConfig20() (CreateDestinationConnectorConfig20, error) {
+	var body CreateDestinationConnectorConfig20
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCreateDestinationConnectorConfig21 overwrites any union data inside the CreateDestinationConnector_Config as the provided CreateDestinationConnectorConfig21
-func (t *CreateDestinationConnector_Config) FromCreateDestinationConnectorConfig21(v CreateDestinationConnectorConfig21) error {
+// FromCreateDestinationConnectorConfig20 overwrites any union data inside the CreateDestinationConnector_Config as the provided CreateDestinationConnectorConfig20
+func (t *CreateDestinationConnector_Config) FromCreateDestinationConnectorConfig20(v CreateDestinationConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCreateDestinationConnectorConfig21 performs a merge with any union data inside the CreateDestinationConnector_Config, using the provided CreateDestinationConnectorConfig21
-func (t *CreateDestinationConnector_Config) MergeCreateDestinationConnectorConfig21(v CreateDestinationConnectorConfig21) error {
+// MergeCreateDestinationConnectorConfig20 performs a merge with any union data inside the CreateDestinationConnector_Config, using the provided CreateDestinationConnectorConfig20
+func (t *CreateDestinationConnector_Config) MergeCreateDestinationConnectorConfig20(v CreateDestinationConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -17141,32 +16918,6 @@ func (t *CreateSourceConnector_Config) FromKafkaCloudSourceConnectorConfigInput(
 
 // MergeKafkaCloudSourceConnectorConfigInput performs a merge with any union data inside the CreateSourceConnector_Config, using the provided KafkaCloudSourceConnectorConfigInput
 func (t *CreateSourceConnector_Config) MergeKafkaCloudSourceConnectorConfigInput(v KafkaCloudSourceConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMongoDBConnectorConfigInput returns the union data inside the CreateSourceConnector_Config as a MongoDBConnectorConfigInput
-func (t CreateSourceConnector_Config) AsMongoDBConnectorConfigInput() (MongoDBConnectorConfigInput, error) {
-	var body MongoDBConnectorConfigInput
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMongoDBConnectorConfigInput overwrites any union data inside the CreateSourceConnector_Config as the provided MongoDBConnectorConfigInput
-func (t *CreateSourceConnector_Config) FromMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMongoDBConnectorConfigInput performs a merge with any union data inside the CreateSourceConnector_Config, using the provided MongoDBConnectorConfigInput
-func (t *CreateSourceConnector_Config) MergeMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -17515,22 +17266,22 @@ func (t *CreateSourceConnector_Config) MergeGCSSourceConnectorConfigInput(v GCSS
 	return err
 }
 
-// AsCreateSourceConnectorConfig21 returns the union data inside the CreateSourceConnector_Config as a CreateSourceConnectorConfig21
-func (t CreateSourceConnector_Config) AsCreateSourceConnectorConfig21() (CreateSourceConnectorConfig21, error) {
-	var body CreateSourceConnectorConfig21
+// AsCreateSourceConnectorConfig20 returns the union data inside the CreateSourceConnector_Config as a CreateSourceConnectorConfig20
+func (t CreateSourceConnector_Config) AsCreateSourceConnectorConfig20() (CreateSourceConnectorConfig20, error) {
+	var body CreateSourceConnectorConfig20
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCreateSourceConnectorConfig21 overwrites any union data inside the CreateSourceConnector_Config as the provided CreateSourceConnectorConfig21
-func (t *CreateSourceConnector_Config) FromCreateSourceConnectorConfig21(v CreateSourceConnectorConfig21) error {
+// FromCreateSourceConnectorConfig20 overwrites any union data inside the CreateSourceConnector_Config as the provided CreateSourceConnectorConfig20
+func (t *CreateSourceConnector_Config) FromCreateSourceConnectorConfig20(v CreateSourceConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCreateSourceConnectorConfig21 performs a merge with any union data inside the CreateSourceConnector_Config, using the provided CreateSourceConnectorConfig21
-func (t *CreateSourceConnector_Config) MergeCreateSourceConnectorConfig21(v CreateSourceConnectorConfig21) error {
+// MergeCreateSourceConnectorConfig20 performs a merge with any union data inside the CreateSourceConnector_Config, using the provided CreateSourceConnectorConfig20
+func (t *CreateSourceConnector_Config) MergeCreateSourceConnectorConfig20(v CreateSourceConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -17811,32 +17562,6 @@ func (t *DestinationConnectorInformation_Config) FromMilvusDestinationConnectorC
 
 // MergeMilvusDestinationConnectorConfig performs a merge with any union data inside the DestinationConnectorInformation_Config, using the provided MilvusDestinationConnectorConfig
 func (t *DestinationConnectorInformation_Config) MergeMilvusDestinationConnectorConfig(v MilvusDestinationConnectorConfig) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMongoDBConnectorConfig returns the union data inside the DestinationConnectorInformation_Config as a MongoDBConnectorConfig
-func (t DestinationConnectorInformation_Config) AsMongoDBConnectorConfig() (MongoDBConnectorConfig, error) {
-	var body MongoDBConnectorConfig
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMongoDBConnectorConfig overwrites any union data inside the DestinationConnectorInformation_Config as the provided MongoDBConnectorConfig
-func (t *DestinationConnectorInformation_Config) FromMongoDBConnectorConfig(v MongoDBConnectorConfig) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMongoDBConnectorConfig performs a merge with any union data inside the DestinationConnectorInformation_Config, using the provided MongoDBConnectorConfig
-func (t *DestinationConnectorInformation_Config) MergeMongoDBConnectorConfig(v MongoDBConnectorConfig) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18159,22 +17884,22 @@ func (t *DestinationConnectorInformation_Config) MergeAzureDestinationConnectorC
 	return err
 }
 
-// AsDestinationConnectorInformationConfig21 returns the union data inside the DestinationConnectorInformation_Config as a DestinationConnectorInformationConfig21
-func (t DestinationConnectorInformation_Config) AsDestinationConnectorInformationConfig21() (DestinationConnectorInformationConfig21, error) {
-	var body DestinationConnectorInformationConfig21
+// AsDestinationConnectorInformationConfig20 returns the union data inside the DestinationConnectorInformation_Config as a DestinationConnectorInformationConfig20
+func (t DestinationConnectorInformation_Config) AsDestinationConnectorInformationConfig20() (DestinationConnectorInformationConfig20, error) {
+	var body DestinationConnectorInformationConfig20
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDestinationConnectorInformationConfig21 overwrites any union data inside the DestinationConnectorInformation_Config as the provided DestinationConnectorInformationConfig21
-func (t *DestinationConnectorInformation_Config) FromDestinationConnectorInformationConfig21(v DestinationConnectorInformationConfig21) error {
+// FromDestinationConnectorInformationConfig20 overwrites any union data inside the DestinationConnectorInformation_Config as the provided DestinationConnectorInformationConfig20
+func (t *DestinationConnectorInformation_Config) FromDestinationConnectorInformationConfig20(v DestinationConnectorInformationConfig20) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDestinationConnectorInformationConfig21 performs a merge with any union data inside the DestinationConnectorInformation_Config, using the provided DestinationConnectorInformationConfig21
-func (t *DestinationConnectorInformation_Config) MergeDestinationConnectorInformationConfig21(v DestinationConnectorInformationConfig21) error {
+// MergeDestinationConnectorInformationConfig20 performs a merge with any union data inside the DestinationConnectorInformation_Config, using the provided DestinationConnectorInformationConfig20
+func (t *DestinationConnectorInformation_Config) MergeDestinationConnectorInformationConfig20(v DestinationConnectorInformationConfig20) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18811,32 +18536,6 @@ func (t *SourceConnectorInformation_Config) MergeKafkaCloudSourceConnectorConfig
 	return err
 }
 
-// AsMongoDBConnectorConfig returns the union data inside the SourceConnectorInformation_Config as a MongoDBConnectorConfig
-func (t SourceConnectorInformation_Config) AsMongoDBConnectorConfig() (MongoDBConnectorConfig, error) {
-	var body MongoDBConnectorConfig
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMongoDBConnectorConfig overwrites any union data inside the SourceConnectorInformation_Config as the provided MongoDBConnectorConfig
-func (t *SourceConnectorInformation_Config) FromMongoDBConnectorConfig(v MongoDBConnectorConfig) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMongoDBConnectorConfig performs a merge with any union data inside the SourceConnectorInformation_Config, using the provided MongoDBConnectorConfig
-func (t *SourceConnectorInformation_Config) MergeMongoDBConnectorConfig(v MongoDBConnectorConfig) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsOneDriveSourceConnectorConfig returns the union data inside the SourceConnectorInformation_Config as a OneDriveSourceConnectorConfig
 func (t SourceConnectorInformation_Config) AsOneDriveSourceConnectorConfig() (OneDriveSourceConnectorConfig, error) {
 	var body OneDriveSourceConnectorConfig
@@ -19175,22 +18874,22 @@ func (t *SourceConnectorInformation_Config) MergeGCSSourceConnectorConfig(v GCSS
 	return err
 }
 
-// AsSourceConnectorInformationConfig21 returns the union data inside the SourceConnectorInformation_Config as a SourceConnectorInformationConfig21
-func (t SourceConnectorInformation_Config) AsSourceConnectorInformationConfig21() (SourceConnectorInformationConfig21, error) {
-	var body SourceConnectorInformationConfig21
+// AsSourceConnectorInformationConfig20 returns the union data inside the SourceConnectorInformation_Config as a SourceConnectorInformationConfig20
+func (t SourceConnectorInformation_Config) AsSourceConnectorInformationConfig20() (SourceConnectorInformationConfig20, error) {
+	var body SourceConnectorInformationConfig20
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSourceConnectorInformationConfig21 overwrites any union data inside the SourceConnectorInformation_Config as the provided SourceConnectorInformationConfig21
-func (t *SourceConnectorInformation_Config) FromSourceConnectorInformationConfig21(v SourceConnectorInformationConfig21) error {
+// FromSourceConnectorInformationConfig20 overwrites any union data inside the SourceConnectorInformation_Config as the provided SourceConnectorInformationConfig20
+func (t *SourceConnectorInformation_Config) FromSourceConnectorInformationConfig20(v SourceConnectorInformationConfig20) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSourceConnectorInformationConfig21 performs a merge with any union data inside the SourceConnectorInformation_Config, using the provided SourceConnectorInformationConfig21
-func (t *SourceConnectorInformation_Config) MergeSourceConnectorInformationConfig21(v SourceConnectorInformationConfig21) error {
+// MergeSourceConnectorInformationConfig20 performs a merge with any union data inside the SourceConnectorInformation_Config, using the provided SourceConnectorInformationConfig20
+func (t *SourceConnectorInformation_Config) MergeSourceConnectorInformationConfig20(v SourceConnectorInformationConfig20) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -19471,32 +19170,6 @@ func (t *UpdateDestinationConnector_Config) FromMilvusDestinationConnectorConfig
 
 // MergeMilvusDestinationConnectorConfigInput performs a merge with any union data inside the UpdateDestinationConnector_Config, using the provided MilvusDestinationConnectorConfigInput
 func (t *UpdateDestinationConnector_Config) MergeMilvusDestinationConnectorConfigInput(v MilvusDestinationConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMongoDBConnectorConfigInput returns the union data inside the UpdateDestinationConnector_Config as a MongoDBConnectorConfigInput
-func (t UpdateDestinationConnector_Config) AsMongoDBConnectorConfigInput() (MongoDBConnectorConfigInput, error) {
-	var body MongoDBConnectorConfigInput
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMongoDBConnectorConfigInput overwrites any union data inside the UpdateDestinationConnector_Config as the provided MongoDBConnectorConfigInput
-func (t *UpdateDestinationConnector_Config) FromMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMongoDBConnectorConfigInput performs a merge with any union data inside the UpdateDestinationConnector_Config, using the provided MongoDBConnectorConfigInput
-func (t *UpdateDestinationConnector_Config) MergeMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -19819,22 +19492,22 @@ func (t *UpdateDestinationConnector_Config) MergeAzureDestinationConnectorConfig
 	return err
 }
 
-// AsUpdateDestinationConnectorConfig21 returns the union data inside the UpdateDestinationConnector_Config as a UpdateDestinationConnectorConfig21
-func (t UpdateDestinationConnector_Config) AsUpdateDestinationConnectorConfig21() (UpdateDestinationConnectorConfig21, error) {
-	var body UpdateDestinationConnectorConfig21
+// AsUpdateDestinationConnectorConfig20 returns the union data inside the UpdateDestinationConnector_Config as a UpdateDestinationConnectorConfig20
+func (t UpdateDestinationConnector_Config) AsUpdateDestinationConnectorConfig20() (UpdateDestinationConnectorConfig20, error) {
+	var body UpdateDestinationConnectorConfig20
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUpdateDestinationConnectorConfig21 overwrites any union data inside the UpdateDestinationConnector_Config as the provided UpdateDestinationConnectorConfig21
-func (t *UpdateDestinationConnector_Config) FromUpdateDestinationConnectorConfig21(v UpdateDestinationConnectorConfig21) error {
+// FromUpdateDestinationConnectorConfig20 overwrites any union data inside the UpdateDestinationConnector_Config as the provided UpdateDestinationConnectorConfig20
+func (t *UpdateDestinationConnector_Config) FromUpdateDestinationConnectorConfig20(v UpdateDestinationConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUpdateDestinationConnectorConfig21 performs a merge with any union data inside the UpdateDestinationConnector_Config, using the provided UpdateDestinationConnectorConfig21
-func (t *UpdateDestinationConnector_Config) MergeUpdateDestinationConnectorConfig21(v UpdateDestinationConnectorConfig21) error {
+// MergeUpdateDestinationConnectorConfig20 performs a merge with any union data inside the UpdateDestinationConnector_Config, using the provided UpdateDestinationConnectorConfig20
+func (t *UpdateDestinationConnector_Config) MergeUpdateDestinationConnectorConfig20(v UpdateDestinationConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20027,32 +19700,6 @@ func (t *UpdateSourceConnector_Config) FromKafkaCloudSourceConnectorConfigInput(
 
 // MergeKafkaCloudSourceConnectorConfigInput performs a merge with any union data inside the UpdateSourceConnector_Config, using the provided KafkaCloudSourceConnectorConfigInput
 func (t *UpdateSourceConnector_Config) MergeKafkaCloudSourceConnectorConfigInput(v KafkaCloudSourceConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMongoDBConnectorConfigInput returns the union data inside the UpdateSourceConnector_Config as a MongoDBConnectorConfigInput
-func (t UpdateSourceConnector_Config) AsMongoDBConnectorConfigInput() (MongoDBConnectorConfigInput, error) {
-	var body MongoDBConnectorConfigInput
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMongoDBConnectorConfigInput overwrites any union data inside the UpdateSourceConnector_Config as the provided MongoDBConnectorConfigInput
-func (t *UpdateSourceConnector_Config) FromMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMongoDBConnectorConfigInput performs a merge with any union data inside the UpdateSourceConnector_Config, using the provided MongoDBConnectorConfigInput
-func (t *UpdateSourceConnector_Config) MergeMongoDBConnectorConfigInput(v MongoDBConnectorConfigInput) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20401,22 +20048,22 @@ func (t *UpdateSourceConnector_Config) MergeGCSSourceConnectorConfigInput(v GCSS
 	return err
 }
 
-// AsUpdateSourceConnectorConfig21 returns the union data inside the UpdateSourceConnector_Config as a UpdateSourceConnectorConfig21
-func (t UpdateSourceConnector_Config) AsUpdateSourceConnectorConfig21() (UpdateSourceConnectorConfig21, error) {
-	var body UpdateSourceConnectorConfig21
+// AsUpdateSourceConnectorConfig20 returns the union data inside the UpdateSourceConnector_Config as a UpdateSourceConnectorConfig20
+func (t UpdateSourceConnector_Config) AsUpdateSourceConnectorConfig20() (UpdateSourceConnectorConfig20, error) {
+	var body UpdateSourceConnectorConfig20
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUpdateSourceConnectorConfig21 overwrites any union data inside the UpdateSourceConnector_Config as the provided UpdateSourceConnectorConfig21
-func (t *UpdateSourceConnector_Config) FromUpdateSourceConnectorConfig21(v UpdateSourceConnectorConfig21) error {
+// FromUpdateSourceConnectorConfig20 overwrites any union data inside the UpdateSourceConnector_Config as the provided UpdateSourceConnectorConfig20
+func (t *UpdateSourceConnector_Config) FromUpdateSourceConnectorConfig20(v UpdateSourceConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUpdateSourceConnectorConfig21 performs a merge with any union data inside the UpdateSourceConnector_Config, using the provided UpdateSourceConnectorConfig21
-func (t *UpdateSourceConnector_Config) MergeUpdateSourceConnectorConfig21(v UpdateSourceConnectorConfig21) error {
+// MergeUpdateSourceConnectorConfig20 performs a merge with any union data inside the UpdateSourceConnector_Config, using the provided UpdateSourceConnectorConfig20
+func (t *UpdateSourceConnector_Config) MergeUpdateSourceConnectorConfig20(v UpdateSourceConnectorConfig20) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
