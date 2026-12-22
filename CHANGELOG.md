@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.1, 2026-12-22
+
+- Added `Page` (`*int`), `PageSize` (`*int`) and `Cursor` (`*string`) to `ListJobsParams`, sent as `page`, `page_size` and `cursor`. The generated `NewListJobsRequest` encodes them.
+- Added `ListJobsResponse200Headers` with the fields `XNextCursor` (`*string`), `XPage`, `XPageSize`, `XTotalCount` and `XTotalPages` (all `*int`), and `ListJobsResponse.Headers200`. `ParseListJobsResponse` fills it from the `X-Next-Cursor`, `X-Page`, `X-Page-Size`, `X-Total-Count` and `X-Total-Pages` headers of an HTTP 200 response.
+- `ParseListJobsResponse` now accepts an HTTP 400 response without a body and returns it without an error.
+- Updated the doc comments on `ListJobs` and `ListJobsWithResponse`. Omitting `page_size` returns all matching jobs, a positive `page_size` paginates, and `created_at` sorting pages with `X-Next-Cursor`.
+- No existing field or method was removed or changed.
+
 ## v0.6.0, 2026-12-16
 
 - Removed `MongoDBConnectorConfig` and `MongoDBConnectorConfigInput`, along with their `AsMongoDBConnectorConfig`, `AsMongoDBConnectorConfigInput`, `From...` and `Merge...` union methods on the source, destination, create and update connector `_Config` types. Callers that set MongoDB configs must switch to another config type.

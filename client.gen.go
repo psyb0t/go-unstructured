@@ -3069,6 +3069,9 @@ type CreateConnectionCheckDestinationsParams struct {
 type ListJobsParams struct {
 	WorkflowId         *openapi_types.UUID `form:"workflow_id,omitempty" json:"workflow_id,omitempty"`
 	Status             *string             `form:"status,omitempty" json:"status,omitempty"`
+	Page               *int                `form:"page,omitempty" json:"page,omitempty"`
+	PageSize           *int                `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Cursor             *string             `form:"cursor,omitempty" json:"cursor,omitempty"`
 	UnstructuredApiKey *string             `json:"unstructured-api-key,omitempty"`
 }
 
@@ -21131,7 +21134,7 @@ type ClientInterface interface {
 
 	// ListJobs List Jobs
 	//
-	// Retrieve a list of jobs with optional filtering by workflow ID or job status.
+	// Omit page_size to request all matching jobs. Set a positive page_size to paginate. When the 250-job limit is enabled, more than 250 matches require pagination (400) and page_size above 250 is rejected (422). Paged responses include X-Page, X-Page-Size, X-Total-Count and X-Total-Pages for the matching jobs. For created_at sorting, pass X-Next-Cursor as cursor without page, keeping filters, direction and size unchanged. No cursor is returned on the final page. For other sorts use page numbers starting at 1.
 	//
 	// Corresponds with GET /api/v1/jobs/ (the `ListJobs` operationId).
 	ListJobs(ctx context.Context, params *ListJobsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -21821,7 +21824,7 @@ func (c *Client) CreateConnectionCheckDestinations(ctx context.Context, destinat
 
 // ListJobs List Jobs
 //
-// Retrieve a list of jobs with optional filtering by workflow ID or job status.
+// Omit page_size to request all matching jobs. Set a positive page_size to paginate. When the 250-job limit is enabled, more than 250 matches require pagination (400) and page_size above 250 is rejected (422). Paged responses include X-Page, X-Page-Size, X-Total-Count and X-Total-Pages for the matching jobs. For created_at sorting, pass X-Next-Cursor as cursor without page, keeping filters, direction and size unchanged. No cursor is returned on the final page. For other sorts use page numbers starting at 1.
 //
 // Corresponds with GET /api/v1/jobs/ (the `ListJobs` operationId).
 func (c *Client) ListJobs(ctx context.Context, params *ListJobsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -23388,6 +23391,42 @@ func NewListJobsRequest(server string, params *ListJobsParams) (*http.Request, e
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -26091,7 +26130,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListJobsWithResponse List Jobs
 	//
-	// Retrieve a list of jobs with optional filtering by workflow ID or job status.
+	// Omit page_size to request all matching jobs. Set a positive page_size to paginate. When the 250-job limit is enabled, more than 250 matches require pagination (400) and page_size above 250 is rejected (422). Paged responses include X-Page, X-Page-Size, X-Total-Count and X-Total-Pages for the matching jobs. For created_at sorting, pass X-Next-Cursor as cursor without page, keeping filters, direction and size unchanged. No cursor is returned on the final page. For other sorts use page numbers starting at 1.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27054,6 +27093,15 @@ func (r CreateConnectionCheckDestinationsResponse) ContentType() string {
 	return ""
 }
 
+// ListJobsResponse200Headers the declared response headers of an HTTP 200 response for ListJobs
+type ListJobsResponse200Headers struct {
+	XNextCursor *string
+	XPage       *int
+	XPageSize   *int
+	XTotalCount *int
+	XTotalPages *int
+}
+
 type ListJobsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -27061,6 +27109,8 @@ type ListJobsResponse struct {
 	JSON200 *[]JobInformation
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ListJobsResponse200Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -29143,7 +29193,7 @@ func (c *ClientWithResponses) CreateConnectionCheckDestinationsWithResponse(ctx 
 
 // ListJobsWithResponse List Jobs
 //
-// Retrieve a list of jobs with optional filtering by workflow ID or job status.
+// Omit page_size to request all matching jobs. Set a positive page_size to paginate. When the 250-job limit is enabled, more than 250 matches require pagination (400) and page_size above 250 is rejected (422). Paged responses include X-Page, X-Page-Size, X-Total-Count and X-Total-Pages for the matching jobs. For created_at sorting, pass X-Next-Cursor as cursor without page, keeping filters, direction and size unchanged. No cursor is returned on the final page. For other sorts use page numbers starting at 1.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30299,6 +30349,9 @@ func ParseListJobsResponse(rsp *http.Response) (*ListJobsResponse, error) {
 		}
 		response.JSON200 = &dest
 
+	case rsp.StatusCode == 400:
+		break // No content-type
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -30306,6 +30359,47 @@ func ParseListJobsResponse(rsp *http.Response) (*ListJobsResponse, error) {
 		}
 		response.JSON422 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ListJobsResponse200Headers
+		if values := rsp.Header.Values("X-Next-Cursor"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Next-Cursor", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XNextCursor = &value
+		}
+		if values := rsp.Header.Values("X-Page"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Page", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XPage = &value
+		}
+		if values := rsp.Header.Values("X-Page-Size"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Page-Size", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XPageSize = &value
+		}
+		if values := rsp.Header.Values("X-Total-Count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Total-Count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTotalCount = &value
+		}
+		if values := rsp.Header.Values("X-Total-Pages"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Total-Pages", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTotalPages = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
